@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Text Extractor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <h1>Smart Text Extractor</h1>
+      <div class="theme-toggle">
+        <label class="switch">
+          <input id="themeToggle" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <main class="main-card">
+      <section class="left-panel">
+        <div class="upload-card">
+          <label class="dropzone" id="dropzone">
+            <input id="fileInput" type="file" accept="image/*" capture="environment">
+            <div class="drop-inner">
+              <div class="icon">📷</div>
+              <div class="text">Click or drop image here<br><small>or use camera on mobile</small></div>
+              <div class="hint">Supported: .jpg .jpeg .png</div>
+            </div>
+          </label>
+
+          <div class="preview-wrap">
+            <img id="preview" alt="preview" src="" />
+            <div id="previewPlaceholder" class="preview-placeholder">No image selected</div>
+          </div>
+
+          <div class="controls">
+            <select id="tessLang">
+              <option value="eng">English (eng)</option>
+              <option value="hin">Hindi (hin)</option>
+              <option value="spa">Spanish (spa)</option>
+              <option value="fra">French (fra)</option>
+            </select>
+            <button id="extractBtn" class="btn primary">Extract</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="right-panel">
+        <div class="panel">
+          <h3>Extracted Text</h3>
+          <textarea id="extractedText" placeholder="Extracted text appears here"></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="translate-row">
+            <h3>Translate</h3>
+            <div>
+              <select id="translateTo">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+              </select>
+              <button id="translateBtn" class="btn">Translate</button>
+            </div>
+          </div>
+          <textarea id="translatedText" placeholder="Translated text appears here"></textarea>
+        </div>
+
+        <div class="actions-row">
+          <button id="downloadBtn" class="btn success">Download .docx</button>
+          <button id="copyBtn" class="btn">Copy Text</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="alerts" class="alerts"></div>
+
+    <footer class="footer">
+      <small>Windows-ready · FastAPI · Tesseract OCR · deep-translator</small>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
